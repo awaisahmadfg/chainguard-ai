@@ -70,17 +70,21 @@ export function NewReviewForm() {
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-col gap-3 rounded-lg border border-emerald-500/20 bg-emerald-500/5 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-sm leading-6 text-[#bbcabf]">
-          First time? Load a demo sample repo and hit Start Review — no typing
-          needed.
-        </p>
+      <div className="flex flex-col gap-3 rounded-xl border border-emerald-500/25 bg-emerald-500/[0.06] px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <p className="text-[13px] font-medium text-[#f2f0f3]">
+            Try with a sample contract
+          </p>
+          <p className="mt-0.5 text-sm leading-6 text-[#9aaca1]">
+            Pre-fill OpenZeppelin contracts and start a review in one click.
+          </p>
+        </div>
         <button
-          className="shrink-0 rounded border border-emerald-500/40 bg-[#09090b] px-4 py-2 text-[13px] font-medium text-emerald-300 transition-colors hover:border-emerald-400 hover:text-emerald-200"
+          className="shrink-0 rounded-md border border-emerald-500/40 bg-[#09090b] px-4 py-2.5 text-[13px] font-medium text-emerald-300 transition-colors hover:border-emerald-400 hover:text-emerald-200"
           onClick={loadDemoSample}
           type="button"
         >
-          Load demo sample
+          Load sample
         </button>
       </div>
 

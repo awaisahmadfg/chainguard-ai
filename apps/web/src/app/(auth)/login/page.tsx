@@ -1,57 +1,56 @@
 import Link from "next/link";
 import { Suspense } from "react";
-import { AuthIcon } from "@/components/auth/auth-icons";
 import { LoginForm } from "@/components/auth/login-form";
 import { EnterDemoButton } from "@/components/demo/enter-demo-button";
 
 export default function LoginPage() {
   return (
     <div className="flex w-full flex-col items-center gap-6">
-      <div className="flex w-full max-w-[440px] flex-col items-center rounded-lg border border-[#27272a] bg-[#0c0c0e] p-8">
-        <div className="mb-8 flex flex-col items-center">
-          <div className="mb-4 flex size-12 items-center justify-center rounded-lg border border-[#3f3f46] bg-[#353437] text-emerald-400">
-            <AuthIcon className="size-7" name="shield" />
-          </div>
-          <h1 className="mb-1 text-2xl font-semibold leading-8 tracking-[-0.01em] text-[#e5e1e4]">
-            ChainGuard AI
+      <div className="w-full max-w-[440px] overflow-hidden rounded-xl border border-[#27272a] bg-[#0c0c0e] p-7 sm:p-8">
+        <div className="mb-7 text-center">
+          <h1 className="text-2xl font-semibold tracking-[-0.02em] text-[#f2f0f3]">
+            Welcome back
           </h1>
-          <p className="text-sm leading-5 text-[#bbcabf]">
-            Enterprise Security Protocol
+          <p className="mt-1.5 text-sm text-[#9aaca1]">
+            Sign in to your ChainGuard AI workspace
           </p>
         </div>
 
-        <div className="mb-6 w-full text-center">
-          <h2 className="text-xl font-semibold leading-7 text-[#e5e1e4]">
-            Sign in to your account
-          </h2>
-        </div>
-
-        <Suspense fallback={<p className="text-sm text-[#bbcabf]">Loading…</p>}>
+        <Suspense
+          fallback={
+            <p className="py-8 text-center text-sm text-[#9aaca1]">Loading…</p>
+          }
+        >
           <LoginForm />
         </Suspense>
 
-        <div className="mt-6 w-full border-t border-[#27272a] pt-6">
-          <EnterDemoButton className="flex w-full items-center justify-center gap-2 rounded bg-emerald-500/15 px-4 py-3 text-[13px] font-medium leading-[18px] tracking-[0.01em] text-emerald-400 transition-colors hover:bg-emerald-500/25 disabled:cursor-not-allowed disabled:opacity-60" />
+        <div className="mt-6 border-t border-[#27272a] pt-6">
+          <p className="mb-3 text-center text-[12px] text-[#6b7a71]">
+            Prefer to explore first?
+          </p>
+          <EnterDemoButton
+            className="flex w-full items-center justify-center gap-2 rounded-md border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-[13px] font-medium text-emerald-300 transition-colors hover:bg-emerald-500/20 disabled:cursor-not-allowed disabled:opacity-60"
+            label="Open product demo"
+          />
         </div>
       </div>
 
       <footer className="flex flex-col items-center justify-center gap-2 text-center">
-        <p className="text-[11px] font-semibold uppercase leading-4 tracking-[0.05em] text-[#bbcabf]">
-          © 2026 ChainGuard AI. Secure Audit Protocol.
+        <p className="text-[11px] text-[#6b7a71]">
+          © 2026 ChainGuard AI
         </p>
         <div className="flex gap-4">
           <Link
-            className="text-[11px] font-semibold uppercase leading-4 tracking-[0.05em] text-[#bbcabf] transition-colors hover:text-[#e5e1e4]"
+            className="text-[11px] font-medium text-[#9aaca1] transition-colors hover:text-[#f2f0f3]"
             href="/privacy"
           >
-            Privacy Policy
+            Privacy
           </Link>
-          <span className="text-[#27272a]">•</span>
           <Link
-            className="text-[11px] font-semibold uppercase leading-4 tracking-[0.05em] text-[#bbcabf] transition-colors hover:text-[#e5e1e4]"
+            className="text-[11px] font-medium text-[#9aaca1] transition-colors hover:text-[#f2f0f3]"
             href="/terms"
           >
-            Terms of Service
+            Terms
           </Link>
         </div>
       </footer>

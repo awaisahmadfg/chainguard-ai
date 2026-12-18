@@ -48,13 +48,13 @@ export function SourceTargetCard({
   }
 
   return (
-    <div className="rounded-lg border border-[#2a2a2c] bg-[#131315] p-5">
-      <div className="mb-6 border-b border-[#353437] pb-4">
-        <h2 className="text-xl font-semibold leading-7 tracking-[-0.01em] text-[#e5e1e4]">
-          Source Target
+    <div className="rounded-xl border border-[#27272a] bg-[#0c0c0e] p-5 sm:p-6">
+      <div className="mb-6 border-b border-[#1f1f22] pb-4">
+        <h2 className="text-lg font-semibold tracking-[-0.02em] text-[#f2f0f3] sm:text-xl">
+          Source target
         </h2>
-        <p className="mt-1 text-sm leading-5 text-[#bbcabf]">
-          Select where the contract code resides.
+        <p className="mt-1 text-sm leading-5 text-[#9aaca1]">
+          Choose where the contract code lives.
         </p>
       </div>
 

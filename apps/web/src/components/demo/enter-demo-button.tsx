@@ -11,7 +11,7 @@ type EnterDemoButtonProps = {
 
 export function EnterDemoButton({
   className = "",
-  label = "Enter live demo",
+  label = "Open product demo",
 }: EnterDemoButtonProps) {
   const router = useRouter();
   const [loading, setLoading] = useState(false);
@@ -30,7 +30,7 @@ export function EnterDemoButton({
       onClick={handleEnter}
       type="button"
     >
-      {loading ? "Opening demo…" : label}
+      {loading ? "Opening workspace…" : label}
     </button>
   );
 }

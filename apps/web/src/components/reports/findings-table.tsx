@@ -47,8 +47,8 @@ export function FindingsTable() {
   }, [activeTab]);
 
   return (
-    <section className="overflow-hidden rounded-lg border border-[#27272a] bg-[#0c0c0e]">
-      <div className="flex overflow-x-auto border-b border-[#27272a]">
+    <section className="overflow-hidden rounded-xl border border-[#27272a] bg-[#0c0c0e]">
+      <div className="flex overflow-x-auto border-b border-[#1f1f22]">
         {tabs.map((tab) => {
           const isActive = tab.id === activeTab;
           const count =
@@ -59,17 +59,17 @@ export function FindingsTable() {
 
           return (
             <button
-              className={`whitespace-nowrap px-4 py-3 text-[13px] font-medium leading-[18px] tracking-[0.01em] transition-colors ${
+              className={`whitespace-nowrap px-4 py-3 text-[13px] font-medium tracking-[0.01em] transition-colors ${
                 isActive
-                  ? "border-b-2 border-emerald-500 bg-[#353437]/30 text-emerald-500"
-                  : "text-[#bbcabf] hover:text-[#e5e1e4]"
+                  ? "border-b-2 border-emerald-500 bg-emerald-500/[0.06] text-emerald-400"
+                  : "text-[#9aaca1] hover:text-[#f2f0f3]"
               }`}
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
               type="button"
             >
               {tab.label}
-              <span className="ml-2 font-mono text-[11px] text-[#86948a]">
+              <span className="ml-2 font-mono text-[11px] text-[#6b7a71]">
                 {count}
               </span>
             </button>
@@ -95,8 +95,8 @@ export function FindingsTable() {
             ))}
           </div>
         ) : visibleRows.length === 0 ? (
-          <p className="rounded-lg border border-dashed border-[#2a2a2c] px-4 py-8 text-center text-sm text-[#bbcabf]">
-            No {activeTab} findings in this demo report.
+          <p className="rounded-lg border border-dashed border-[#2a2a2c] px-4 py-8 text-center text-sm text-[#9aaca1]">
+            No {activeTab} findings in this report.
           </p>
         ) : (
           <div className="overflow-hidden rounded-lg border border-[#27272a]">

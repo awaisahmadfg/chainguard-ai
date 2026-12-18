@@ -21,13 +21,13 @@ export function ExecutionPipelineCard({
 
   return (
     <div className="lg:sticky lg:top-[88px]">
-      <div className="rounded-lg border border-[#2a2a2c] bg-[#131315] p-5">
-      <div className="mb-6 border-b border-[#353437] pb-4">
-        <h2 className="text-xl font-semibold leading-7 tracking-[-0.01em] text-[#e5e1e4]">
-          Execution Pipeline
+      <div className="rounded-xl border border-[#27272a] bg-[#0c0c0e] p-5 sm:p-6">
+      <div className="mb-6 border-b border-[#1f1f22] pb-4">
+        <h2 className="text-lg font-semibold tracking-[-0.02em] text-[#f2f0f3] sm:text-xl">
+          Execution pipeline
         </h2>
-        <p className="mt-1 text-sm leading-5 text-[#bbcabf]">
-          Select analysis vectors.
+        <p className="mt-1 text-sm leading-5 text-[#9aaca1]">
+          Choose which analysis stages to run.
         </p>
       </div>
 
@@ -93,17 +93,17 @@ export function ExecutionPipelineCard({
       </div>
 
       <button
-        className="flex w-full items-center justify-center gap-2 rounded-md bg-emerald-500 py-3 text-[13px] font-bold leading-[18px] tracking-[0.01em] text-black shadow-[0_0_15px_rgba(16,185,129,0.15)] transition-all hover:bg-emerald-300 hover:shadow-[0_0_20px_rgba(16,185,129,0.3)] disabled:cursor-not-allowed disabled:opacity-60"
+        className="flex w-full items-center justify-center gap-2 rounded-md bg-emerald-500 py-3 text-[13px] font-semibold tracking-[0.01em] text-black shadow-[0_0_18px_rgba(16,185,129,0.18)] transition-all hover:bg-emerald-400 disabled:cursor-not-allowed disabled:opacity-60"
         disabled={!canSubmit || isSubmitting}
         type="submit"
       >
         <DashboardIcon className="size-5" name="play" />
-        {isSubmitting ? "Starting..." : "Start Review"}
+        {isSubmitting ? "Starting…" : "Start review"}
       </button>
 
-      <div className="mt-4 flex items-center justify-center gap-1 text-[11px] font-semibold leading-4 tracking-[0.05em] text-[#bbcabf]">
+      <div className="mt-4 flex items-center justify-center gap-1.5 text-[11px] font-medium tracking-[0.04em] text-[#6b7a71]">
         <DashboardIcon className="size-3.5" name="lock" />
-        End-to-end encrypted execution
+        Encrypted analysis workspace
       </div>
     </div>
     </div>

@@ -43,19 +43,19 @@ export default function ConnectWalletPage() {
           <div className="mb-4 inline-flex size-12 items-center justify-center rounded-lg border border-[#3c4a42] bg-[#2a2a2c] text-emerald-400">
             <AuthIcon className="size-7" name="shield" />
           </div>
-          <h1 className="mb-1 text-2xl font-semibold leading-8 tracking-[-0.01em] text-[#e5e1e4]">
+          <h1 className="mb-1 text-2xl font-semibold tracking-[-0.02em] text-[#f2f0f3]">
             ChainGuard AI
           </h1>
-          <p className="text-sm leading-5 text-[#bbcabf]">
-            Enterprise Security Protocol
+          <p className="text-sm leading-5 text-[#9aaca1]">
+            Wallet authentication
           </p>
         </div>
 
         <div className="mb-6 text-center">
-          <h2 className="mb-2 text-2xl font-semibold leading-8 tracking-[-0.01em] text-[#e5e1e4]">
-            Connect Wallet
+          <h2 className="mb-2 text-2xl font-semibold tracking-[-0.02em] text-[#f2f0f3]">
+            Connect wallet
           </h2>
-          <p className="text-sm leading-5 text-[#bbcabf]">
+          <p className="text-sm leading-5 text-[#9aaca1]">
             Choose a wallet to verify your on-chain identity
           </p>
         </div>

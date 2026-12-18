@@ -7,15 +7,41 @@ import { useRouter } from "next/navigation";
 type PipelineStep = {
   id: string;
   label: string;
+  detail: string;
   progress: number;
 };
 
 const initialSteps: PipelineStep[] = [
-  { id: "foundry-build", label: "Foundry build", progress: 0 },
-  { id: "foundry-tests", label: "Foundry tests", progress: 0 },
-  { id: "slither", label: "Slither scan", progress: 0 },
-  { id: "rag", label: "RAG retrieval", progress: 0 },
-  { id: "ai", label: "AI security review", progress: 0 },
+  {
+    id: "foundry-build",
+    label: "Foundry build",
+    detail: "Compiling contracts and resolving dependencies",
+    progress: 0,
+  },
+  {
+    id: "foundry-tests",
+    label: "Foundry tests",
+    detail: "Running unit and fuzz suites",
+    progress: 0,
+  },
+  {
+    id: "slither",
+    label: "Slither scan",
+    detail: "Static analysis for known vulnerability patterns",
+    progress: 0,
+  },
+  {
+    id: "rag",
+    label: "RAG retrieval",
+    detail: "Pulling similar findings and fix patterns",
+    progress: 0,
+  },
+  {
+    id: "ai",
+    label: "AI security review",
+    detail: "Ranking risks and drafting recommendations",
+    progress: 0,
+  },
 ];
 
 type ReviewProgressProps = {
@@ -27,6 +53,8 @@ export function ReviewProgress({ reviewId }: ReviewProgressProps) {
   const [steps, setSteps] = useState(initialSteps);
   const [isComplete, setIsComplete] = useState(false);
   const reportHref = `/dashboard/reports?review=${reviewId}`;
+  const overall =
+    steps.reduce((sum, step) => sum + step.progress, 0) / steps.length;
 
   useEffect(() => {
     let stepIndex = 0;
@@ -74,55 +102,105 @@ export function ReviewProgress({ reviewId }: ReviewProgressProps) {
   }, [isComplete, reportHref, router]);
 
   return (
-    <div className="mx-auto w-full max-w-3xl">
-      <header className="mb-8">
-        <p className="font-mono text-[13px] leading-5 text-emerald-400">
-          Review ID: {reviewId}
+    <div className="mx-auto w-full max-w-2xl">
+      <header className="mb-8 text-center sm:text-left">
+        <p className="font-mono text-[12px] text-emerald-400">
+          Review · {reviewId}
         </p>
-        <h1 className="mt-2 text-4xl font-semibold leading-[44px] tracking-[-0.02em] text-[#e5e1e4]">
-          {isComplete ? "Analysis Complete" : "Analysis in Progress"}
+        <h1 className="mt-2 text-3xl font-semibold tracking-[-0.03em] text-[#f2f0f3] sm:text-4xl">
+          {isComplete ? "Analysis complete" : "Analyzing your contract"}
         </h1>
-        <p className="mt-2 text-base leading-6 text-[#bbcabf]">
+        <p className="mt-2 text-base leading-7 text-[#9aaca1]">
           {isComplete
-            ? "Pipeline finished. Opening your risk report…"
-            : "Demo pipeline runs Foundry, Slither, RAG, and AI review in about 15 seconds."}
+            ? "Your risk report is ready. Opening it now…"
+            : "Foundry, Slither, retrieval, and AI review are running in sequence."}
         </p>
       </header>
 
-      <div className="space-y-4 rounded-lg border border-[#2a2a2c] bg-[#131315] p-6">
-        {steps.map((step) => (
-          <div key={step.id}>
-            <div className="mb-2 flex items-center justify-between">
-              <span className="text-[13px] font-medium leading-[18px] text-[#e5e1e4]">
-                {step.label}
-              </span>
-              <span className="font-mono text-[13px] leading-5 text-[#bbcabf]">
-                {step.progress}%
-              </span>
+      <div className="mb-4 overflow-hidden rounded-xl border border-[#27272a] bg-[#0c0c0e] p-5">
+        <div className="mb-2 flex items-center justify-between text-[12px]">
+          <span className="font-medium text-[#c5d4cb]">Overall progress</span>
+          <span className="font-mono text-emerald-400">
+            {Math.round(overall)}%
+          </span>
+        </div>
+        <div className="h-2 overflow-hidden rounded-full bg-[#18181b]">
+          <div
+            className="h-full rounded-full bg-emerald-500 transition-all duration-500"
+            style={{
+              width: `${overall}%`,
+              animation: isComplete ? undefined : "progress-glow 1.6s ease-in-out infinite",
+            }}
+          />
+        </div>
+      </div>
+
+      <div className="space-y-3 rounded-xl border border-[#27272a] bg-[#0c0c0e] p-5 sm:p-6">
+        {steps.map((step) => {
+          const done = step.progress >= 100;
+          const active = step.progress > 0 && step.progress < 100;
+
+          return (
+            <div
+              className={`rounded-lg border px-4 py-3 transition-colors ${
+                done
+                  ? "border-emerald-500/30 bg-emerald-500/[0.06]"
+                  : active
+                    ? "border-emerald-500/40 bg-[#121214]"
+                    : "border-[#1f1f22] bg-[#0a0a0c]"
+              }`}
+              key={step.id}
+            >
+              <div className="mb-2 flex items-start justify-between gap-3">
+                <div>
+                  <div className="flex items-center gap-2">
+                    <span
+                      className={`flex size-5 items-center justify-center rounded-full text-[10px] font-bold ${
+                        done
+                          ? "bg-emerald-500 text-black"
+                          : active
+                            ? "border border-emerald-400 text-emerald-400"
+                            : "border border-[#3f3f46] text-[#6b7a71]"
+                      }`}
+                    >
+                      {done ? "✓" : active ? "…" : ""}
+                    </span>
+                    <span className="text-[13px] font-medium text-[#f2f0f3]">
+                      {step.label}
+                    </span>
+                  </div>
+                  <p className="mt-1 pl-7 text-[12px] text-[#6b7a71]">
+                    {step.detail}
+                  </p>
+                </div>
+                <span className="shrink-0 font-mono text-[12px] text-[#9aaca1]">
+                  {step.progress}%
+                </span>
+              </div>
+              <div className="h-1.5 overflow-hidden rounded-full bg-[#18181b]">
+                <div
+                  className="h-full rounded-full bg-emerald-500 transition-all duration-500"
+                  style={{ width: `${step.progress}%` }}
+                />
+              </div>
             </div>
-            <div className="h-2 overflow-hidden rounded-full bg-[#201f22]">
-              <div
-                className="h-full rounded-full bg-emerald-500 transition-all duration-500"
-                style={{ width: `${step.progress}%` }}
-              />
-            </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
 
       {isComplete ? (
         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
           <Link
-            className="inline-flex items-center justify-center rounded bg-emerald-500 px-6 py-3 text-[13px] font-medium leading-[18px] text-black transition-colors hover:bg-emerald-300"
+            className="inline-flex items-center justify-center rounded-md bg-emerald-500 px-6 py-3 text-[13px] font-semibold text-black transition hover:bg-emerald-400"
             href={reportHref}
           >
-            View Report Now
+            View report
           </Link>
           <Link
-            className="inline-flex items-center justify-center rounded border border-[#3f3f46] px-6 py-3 text-[13px] font-medium leading-[18px] text-[#e5e1e4] transition-colors hover:border-[#bbcabf]"
+            className="inline-flex items-center justify-center rounded-md border border-[#2a2a2c] px-6 py-3 text-[13px] font-medium text-[#f2f0f3] transition-colors hover:border-[#3f3f46]"
             href="/dashboard"
           >
-            Back to Dashboard
+            Back to overview
           </Link>
         </div>
       ) : null}

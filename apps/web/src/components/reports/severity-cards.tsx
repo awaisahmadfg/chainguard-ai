@@ -5,7 +5,7 @@ export function SeverityCards() {
     <section className="grid grid-cols-2 gap-4 md:grid-cols-4">
       {reportSeverityCards.map((item) => (
         <article
-          className="group relative overflow-hidden rounded-lg border border-[#27272a] bg-[#0c0c0e] p-4 transition-colors hover:border-[#3f3f46]"
+          className="group relative overflow-hidden rounded-xl border border-[#27272a] bg-[#0c0c0e] p-4 transition-colors hover:border-[#3f3f46]"
           key={item.label}
         >
           {item.tone === "critical" ? (

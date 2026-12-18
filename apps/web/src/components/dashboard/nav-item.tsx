@@ -18,15 +18,20 @@ export function NavItem({
 }: NavItemProps) {
   return (
     <Link
-      className={`flex items-center gap-3 rounded px-4 py-3 text-[13px] font-medium leading-[18px] tracking-[0.01em] transition-colors active:scale-95 ${
+      className={`group flex items-center gap-3 rounded-md px-3 py-2.5 text-[13px] font-medium tracking-[0.01em] transition-all active:scale-[0.98] ${
         active
-          ? "border-r-2 border-emerald-400 bg-[#353437] font-bold text-emerald-400"
-          : "text-[#bbcabf] hover:bg-[#2a2a2c] hover:text-[#e5e1e4]"
+          ? "bg-emerald-500/12 text-emerald-300 shadow-[inset_3px_0_0_0_rgb(52,211,153)]"
+          : "text-[#9aaca1] hover:bg-[#161618] hover:text-[#f2f0f3]"
       }`}
       href={href}
       onClick={onNavigate}
     >
-      <DashboardIcon className="size-5" name={icon} />
+      <DashboardIcon
+        className={`size-[18px] transition-colors ${
+          active ? "text-emerald-400" : "text-[#6b7a71] group-hover:text-[#c5d4cb]"
+        }`}
+        name={icon}
+      />
       {label}
     </Link>
   );

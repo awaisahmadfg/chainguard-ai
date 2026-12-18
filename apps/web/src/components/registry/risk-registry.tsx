@@ -84,15 +84,15 @@ export function RiskRegistry() {
 
   return (
     <div className={`flex w-full flex-col gap-6 ${open ? "md:pr-[420px]" : ""}`}>
-      <section className="flex w-full flex-col gap-4 border-b border-[#3c4a42] pb-6 lg:flex-row lg:items-end lg:justify-between">
+      <section className="flex w-full flex-col gap-4 border-b border-[#1f1f22] pb-6 lg:flex-row lg:items-end lg:justify-between">
         <div className="max-w-3xl">
-          <span className="inline-flex rounded-full border border-[#3c4a42] bg-[#131315] px-3 py-1 text-[11px] font-semibold uppercase leading-4 tracking-[0.12em] text-[#bbcabf]">
-            GLOBAL INDEX
+          <span className="inline-flex rounded-md border border-[#2a2a2c] bg-[#121214] px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-emerald-400">
+            Global index
           </span>
-          <h1 className="mt-3 text-4xl font-semibold leading-[44px] tracking-[-0.02em] text-[#e5e1e4]">
-            Risk Registry
+          <h1 className="mt-3 text-3xl font-semibold tracking-[-0.03em] text-[#f2f0f3] sm:text-4xl">
+            Risk registry
           </h1>
-          <p className="mt-2 text-base leading-6 text-[#bbcabf]">
+          <p className="mt-2 text-base leading-7 text-[#9aaca1]">
             Track verified contracts, quarantine high-risk deployments, and keep
             the on-chain security ledger ready for review.
           </p>
@@ -100,7 +100,7 @@ export function RiskRegistry() {
 
         <div className="flex flex-wrap gap-3">
           <button
-            className="inline-flex items-center justify-center gap-2 rounded-md border border-[#3c4a42] bg-[#18181b] px-4 py-3 text-[13px] font-medium leading-[18px] text-[#e5e1e4] transition-colors hover:border-[#4edea3] hover:text-emerald-400"
+            className="inline-flex items-center justify-center gap-2 rounded-md border border-[#2a2a2c] bg-[#121214] px-4 py-2.5 text-[13px] font-medium text-[#f2f0f3] transition-colors hover:border-emerald-500/45 hover:text-emerald-300"
             onClick={handleExportCsv}
             type="button"
           >
@@ -108,23 +108,23 @@ export function RiskRegistry() {
             Export CSV
           </button>
           <Link
-            className="inline-flex items-center justify-center gap-2 rounded-md bg-emerald-500 px-4 py-3 text-[13px] font-bold leading-[18px] text-black shadow-[0_0_15px_rgba(16,185,129,0.2)] transition-colors hover:bg-emerald-300"
+            className="inline-flex items-center justify-center gap-2 rounded-md bg-emerald-500 px-4 py-2.5 text-[13px] font-semibold text-black shadow-[0_0_18px_rgba(16,185,129,0.2)] transition hover:bg-emerald-400"
             href="/dashboard/reviews/new"
           >
             <DashboardIcon className="size-4" name="review" />
-            New Audit
+            New review
           </Link>
         </div>
       </section>
 
-      <section className="flex w-full flex-col gap-4 rounded-lg border border-[#27272a] bg-[#0c0c0e] p-4">
+      <section className="flex w-full flex-col gap-4 rounded-xl border border-[#27272a] bg-[#0c0c0e] p-4 sm:p-5">
         <div className="grid gap-3 lg:grid-cols-[1fr_1fr_auto]">
           <label className="block">
-            <span className="mb-2 block text-[11px] font-semibold uppercase leading-4 tracking-[0.12em] text-[#bbcabf]">
+            <span className="mb-2 block text-[11px] font-semibold uppercase tracking-[0.12em] text-[#6b7a71]">
               Chain
             </span>
             <select
-              className="w-full rounded-md border border-[#2a2a2c] bg-[#09090b] px-4 py-3 text-[13px] leading-5 text-[#e5e1e4] outline-none transition-colors focus:border-emerald-500"
+              className="w-full rounded-lg border border-[#2a2a2c] bg-[#09090b] px-4 py-2.5 text-[13px] text-[#f2f0f3] outline-none transition-colors focus:border-emerald-500/60"
               onChange={(event) =>
                 setChainFilter(event.target.value as (typeof chainOptions)[number])
               }
@@ -139,11 +139,11 @@ export function RiskRegistry() {
           </label>
 
           <label className="block">
-            <span className="mb-2 block text-[11px] font-semibold uppercase leading-4 tracking-[0.12em] text-[#bbcabf]">
-              Risk Level
+            <span className="mb-2 block text-[11px] font-semibold uppercase tracking-[0.12em] text-[#6b7a71]">
+              Risk level
             </span>
             <select
-              className="w-full rounded-md border border-[#2a2a2c] bg-[#09090b] px-4 py-3 text-[13px] leading-5 text-[#e5e1e4] outline-none transition-colors focus:border-emerald-500"
+              className="w-full rounded-lg border border-[#2a2a2c] bg-[#09090b] px-4 py-2.5 text-[13px] text-[#f2f0f3] outline-none transition-colors focus:border-emerald-500/60"
               onChange={(event) =>
                 setRiskFilter(event.target.value as (typeof riskOptions)[number])
               }
@@ -158,17 +158,16 @@ export function RiskRegistry() {
           </label>
 
           <div className="flex items-end justify-start lg:justify-end">
-            <p className="rounded-md border border-[#27272a] bg-[#131315] px-4 py-3 text-[13px] leading-5 text-[#bbcabf]">
-              Showing {filteredRows.length} of {registryContracts.length} demo
-              contracts
+            <p className="rounded-lg border border-[#27272a] bg-[#121214] px-4 py-2.5 text-[13px] text-[#9aaca1]">
+              Showing {filteredRows.length} of {registryContracts.length}
             </p>
           </div>
         </div>
 
-        <div className="flex items-center gap-2 text-[12px] font-medium leading-5 text-[#bbcabf]">
+        <div className="flex flex-wrap items-center gap-2 text-[12px] text-[#6b7a71]">
           <DashboardIcon className="size-4 text-emerald-400" name="shield" />
-          <span>Filters update the visible subset of the registry ledger.</span>
-          <span className="text-[#e5e1e4]">
+          <span>Active filters:</span>
+          <span className="font-mono text-[#9aaca1]">
             {normalizeFilter(chainFilter)} / {normalizeFilter(riskFilter)}
           </span>
         </div>
@@ -181,12 +180,15 @@ export function RiskRegistry() {
       />
 
       {filteredRows.length === 0 ? (
-        <section className="rounded-lg border border-dashed border-[#2a2a2c] bg-[#0c0c0e] px-4 py-10 text-center">
-          <p className="text-sm text-[#bbcabf]">
-            No contracts match these filters.
+        <section className="rounded-xl border border-dashed border-[#2a2a2c] bg-[#0c0c0e] px-4 py-12 text-center">
+          <p className="text-sm font-medium text-[#f2f0f3]">
+            No contracts match these filters
+          </p>
+          <p className="mt-1 text-sm text-[#9aaca1]">
+            Try another chain or risk level.
           </p>
           <button
-            className="mt-3 text-[13px] font-medium text-emerald-400 hover:text-emerald-300"
+            className="mt-4 text-[13px] font-medium text-emerald-400 hover:text-emerald-300"
             onClick={() => {
               setChainFilter("All Chains");
               setRiskFilter("Any Risk Level");
@@ -196,32 +198,29 @@ export function RiskRegistry() {
             Reset filters
           </button>
         </section>
-      ) : null}
-
-      <section className="flex w-full items-center justify-between rounded-lg border border-[#27272a] bg-[#0c0c0e] px-4 py-3">
-        <p className="text-[13px] leading-5 text-[#bbcabf]">
-          Demo registry shows the filtered mock set only. Click a row to open
-          details.
+      ) : (
+        <p className="text-[13px] text-[#6b7a71]">
+          Click a row to open contract details, verification, and report hash.
         </p>
-      </section>
+      )}
 
-      <footer className="mt-auto w-full border-t border-[#3c4a42] pt-4">
-        <div className="flex w-full flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-[11px] font-semibold leading-4 tracking-[0.05em] text-[#e5e1e4]">
-            © 2026 ChainGuard AI. Secure Audit Protocol.
+      <footer className="mt-auto w-full border-t border-[#1f2924] pt-4">
+        <div className="flex w-full flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-[11px] font-medium tracking-[0.04em] text-[#6b7a71]">
+            © 2026 ChainGuard AI · Continuous smart-contract security
           </p>
           <div className="flex flex-wrap gap-4">
             <Link
-              className="text-[11px] font-semibold leading-4 tracking-[0.05em] text-[#bbcabf] transition-colors hover:text-[#e5e1e4]"
+              className="text-[11px] font-medium tracking-[0.04em] text-[#9aaca1] transition-colors hover:text-[#f2f0f3]"
               href="/privacy"
             >
-              Privacy Policy
+              Privacy
             </Link>
             <Link
-              className="text-[11px] font-semibold leading-4 tracking-[0.05em] text-[#bbcabf] transition-colors hover:text-[#e5e1e4]"
+              className="text-[11px] font-medium tracking-[0.04em] text-[#9aaca1] transition-colors hover:text-[#f2f0f3]"
               href="/terms"
             >
-              Terms of Service
+              Terms
             </Link>
           </div>
         </div>

@@ -1,9 +1,10 @@
 "use client";
 
+import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
+import { BrandMark } from "@/components/ui/brand-mark";
 import { clearClientSession } from "@/lib/auth-session";
 import { dashboardNavItems, isNavItemActive } from "@/lib/dashboard-nav";
-import { DashboardIcon } from "./dashboard-icons";
 import { NavItem } from "./nav-item";
 
 type SidebarProps = {
@@ -26,32 +27,37 @@ export function Sidebar({ mobileOpen, onMobileClose }: SidebarProps) {
       {mobileOpen ? (
         <button
           aria-label="Close navigation menu"
-          className="fixed inset-0 z-40 bg-black/60 lg:hidden"
+          className="fixed inset-0 z-40 bg-black/65 backdrop-blur-[2px] lg:hidden"
           onClick={onMobileClose}
           type="button"
         />
       ) : null}
 
       <aside
-        className={`fixed left-0 top-0 z-50 flex h-full w-[240px] flex-col border-r border-[#3c4a42] bg-[#0e0e10] py-6 transition-transform duration-200 lg:translate-x-0 ${
+        className={`fixed left-0 top-0 z-50 flex h-full w-[248px] flex-col border-r border-[#1f2924] bg-[#0a0b0c] py-5 transition-transform duration-200 lg:translate-x-0 ${
           mobileOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"
         }`}
       >
-        <div className="mb-8 flex items-center gap-3 px-6">
-          <div className="flex size-8 shrink-0 items-center justify-center rounded bg-emerald-500 text-[#003824]">
-            <DashboardIcon className="size-5" name="shield" />
-          </div>
+        <Link
+          className="mb-7 flex items-center gap-3 px-5"
+          href="/dashboard"
+          onClick={onMobileClose}
+        >
+          <BrandMark size="sm" />
           <div className="min-w-0">
-            <h1 className="whitespace-nowrap text-lg font-bold leading-tight tracking-tight text-emerald-400">
+            <p className="truncate text-[15px] font-semibold tracking-[-0.02em] text-[#f2f0f3]">
               ChainGuard AI
-            </h1>
-            <p className="mt-0.5 text-[11px] font-semibold uppercase leading-4 tracking-[0.05em] text-[#bbcabf]">
-              Demo session
+            </p>
+            <p className="mt-0.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-emerald-400/90">
+              Workspace
             </p>
           </div>
-        </div>
+        </Link>
 
-        <nav className="flex-1 space-y-1 px-4">
+        <nav className="flex-1 space-y-0.5 px-3">
+          <p className="mb-2 px-3 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#6b7a71]">
+            Navigate
+          </p>
           {dashboardNavItems.map((item) => (
             <NavItem
               active={isNavItemActive(pathname, item)}
@@ -64,26 +70,41 @@ export function Sidebar({ mobileOpen, onMobileClose }: SidebarProps) {
           ))}
         </nav>
 
-        <div className="mt-auto space-y-3 px-6">
+        <div className="mt-auto space-y-3 px-4">
+          <div className="rounded-lg border border-[#1f2924] bg-[#121214] p-3">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#6b7a71]">
+              Quick tip
+            </p>
+            <p className="mt-1.5 text-[12px] leading-5 text-[#9aaca1]">
+              Start a review to generate a fresh report, then ask the AI agent
+              about findings.
+            </p>
+            <Link
+              className="mt-2 inline-flex text-[12px] font-medium text-emerald-400 transition-colors hover:text-emerald-300"
+              href="/dashboard/reviews/new"
+              onClick={onMobileClose}
+            >
+              New review →
+            </Link>
+          </div>
+
           <button
-            className="w-full rounded border border-[#3c4a42] px-3 py-2 text-left text-[12px] font-medium text-[#bbcabf] transition-colors hover:border-emerald-500/40 hover:text-emerald-300"
+            className="w-full rounded-md border border-[#2a2a2c] px-3 py-2 text-left text-[12px] font-medium text-[#9aaca1] transition-colors hover:border-emerald-500/35 hover:text-emerald-300"
             onClick={handleEndDemo}
             type="button"
           >
-            End demo / Sign out
+            Sign out
           </button>
-          <div className="flex items-center gap-3 border-t border-[#3c4a42] py-4">
-            <div className="relative size-8 overflow-hidden rounded-full border border-[#3c4a42] bg-[#201f22]">
-              <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(16,185,129,0.35)_0%,transparent_50%,rgba(16,185,129,0.15)_100%)]" />
-              <div className="absolute bottom-1 left-1 right-1 top-2 border border-emerald-500/30" />
+
+          <div className="flex items-center gap-3 border-t border-[#1f2924] pt-4">
+            <div className="relative flex size-9 items-center justify-center overflow-hidden rounded-full border border-[#2a2a2c] bg-[#18181b] text-[12px] font-semibold text-emerald-300">
+              0x
             </div>
-            <div>
-              <p className="text-[13px] font-medium leading-[18px] text-[#e5e1e4]">
+            <div className="min-w-0">
+              <p className="truncate text-[13px] font-medium text-[#f2f0f3]">
                 Auditor 0x4B
               </p>
-              <p className="text-[11px] font-semibold uppercase leading-4 tracking-[0.05em] text-[#bbcabf]">
-                Level 4 Clearance
-              </p>
+              <p className="text-[11px] text-[#6b7a71]">Security workspace</p>
             </div>
           </div>
         </div>

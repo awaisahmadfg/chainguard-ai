@@ -12,11 +12,11 @@ export default function SignUpPage() {
     <AuthCard>
       <div className="mb-8 text-center">
         <AuthLogo />
-        <h1 className="mb-2 mt-4 text-2xl font-semibold leading-8 tracking-[-0.01em] text-[#e5e1e4]">
+        <h1 className="mb-2 mt-4 text-2xl font-semibold tracking-[-0.02em] text-[#f2f0f3]">
           Create your account
         </h1>
-        <p className="text-sm leading-5 text-[#bbcabf]">
-          Join ChainGuard AI for secure enterprise audit protocol.
+        <p className="text-sm leading-5 text-[#9aaca1]">
+          Start reviewing contracts with ChainGuard AI.
         </p>
       </div>
 

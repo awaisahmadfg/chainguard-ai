@@ -29,7 +29,7 @@ export const dashboardNavItems: DashboardNavItem[] = [
   {
     href: "/dashboard/chat",
     icon: "ai",
-    label: "AI Chatbot",
+    label: "AI Agent",
     match: "prefix",
   },
   {

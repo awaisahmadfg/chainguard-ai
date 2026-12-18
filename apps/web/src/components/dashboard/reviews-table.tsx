@@ -3,12 +3,12 @@ import type { Review } from "@/lib/mock-reviews";
 import { Badge } from "./badge";
 
 const tableHeadings = [
-  "Project Name",
+  "Project",
   "Chain",
-  "Risk Score",
+  "Risk",
   "Status",
-  "Last Reviewed",
-  "Action",
+  "Last reviewed",
+  "",
 ] as const;
 
 type ReviewsTableProps = {
@@ -17,29 +17,32 @@ type ReviewsTableProps = {
 
 export function ReviewsTable({ reviews }: ReviewsTableProps) {
   return (
-    <section className="overflow-hidden rounded-lg border border-[#27272a] bg-[#0c0c0e]">
-      <div className="flex items-center justify-between border-b border-[#27272a] px-6 py-4">
-        <h3 className="text-2xl font-semibold leading-8 tracking-[-0.01em] text-[#e5e1e4]">
-          Recent Reviews
-        </h3>
+    <section className="overflow-hidden rounded-xl border border-[#27272a] bg-[#0c0c0e]">
+      <div className="flex items-center justify-between gap-3 border-b border-[#27272a] px-5 py-4 sm:px-6">
+        <div>
+          <h3 className="text-lg font-semibold tracking-[-0.02em] text-[#f2f0f3] sm:text-xl">
+            Recent reviews
+          </h3>
+          <p className="mt-0.5 text-sm text-[#9aaca1]">
+            Open a report to inspect findings and fixes
+          </p>
+        </div>
         <Link
-          className="text-[13px] font-medium leading-[18px] tracking-[0.01em] text-emerald-400 transition-colors hover:text-emerald-300"
+          className="shrink-0 text-[13px] font-medium text-emerald-400 transition-colors hover:text-emerald-300"
           href="/dashboard/reports"
         >
-          View All
+          View all
         </Link>
       </div>
 
       <div className="w-full overflow-x-auto">
-        <table className="w-full min-w-[880px] border-collapse text-left">
+        <table className="w-full min-w-[760px] border-collapse text-left">
           <thead>
-            <tr className="border-b border-[#27272a] bg-[#18181b]">
+            <tr className="border-b border-[#27272a] bg-[#121214]">
               {tableHeadings.map((heading) => (
                 <th
-                  className={`px-6 py-3 text-[11px] font-semibold uppercase leading-4 tracking-[0.12em] text-[#bbcabf] ${
-                    heading === "Action" ? "text-right" : ""
-                  }`}
-                  key={heading}
+                  className="px-5 py-3 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#6b7a71] sm:px-6"
+                  key={heading || "action"}
                   scope="col"
                 >
                   {heading}
@@ -47,33 +50,37 @@ export function ReviewsTable({ reviews }: ReviewsTableProps) {
               ))}
             </tr>
           </thead>
-          <tbody className="text-sm leading-5 text-[#e5e1e4]">
+          <tbody className="text-sm text-[#f2f0f3]">
             {reviews.map((review, index) => (
               <tr
-                className={`transition-colors hover:bg-[#18181b] ${
+                className={`transition-colors hover:bg-[#121214] ${
                   index === reviews.length - 1
                     ? ""
-                    : "border-b border-[#27272a]"
+                    : "border-b border-[#1f1f22]"
                 }`}
                 key={review.reportId}
               >
-                <td className="px-6 py-3 font-medium">{review.project}</td>
-                <td className="px-6 py-3 text-[#bbcabf]">{review.chain}</td>
-                <td className="px-6 py-3">
+                <td className="px-5 py-3.5 font-medium sm:px-6">
+                  {review.project}
+                </td>
+                <td className="px-5 py-3.5 text-[#9aaca1] sm:px-6">
+                  {review.chain}
+                </td>
+                <td className="px-5 py-3.5 sm:px-6">
                   <Badge tone={review.riskTone}>{review.risk}</Badge>
                 </td>
-                <td className="px-6 py-3">
+                <td className="px-5 py-3.5 sm:px-6">
                   <Badge tone={review.statusTone}>{review.status}</Badge>
                 </td>
-                <td className="px-6 py-3 text-[#bbcabf]">
+                <td className="px-5 py-3.5 text-[#9aaca1] sm:px-6">
                   {review.reviewedAt}
                 </td>
-                <td className="px-6 py-3 text-right">
+                <td className="px-5 py-3.5 text-right sm:px-6">
                   <Link
-                    className="inline-flex rounded border border-[#3f3f46] px-3 py-1 text-[13px] font-medium leading-[18px] text-[#bbcabf] transition-colors hover:border-emerald-500/40 hover:text-emerald-300"
+                    className="inline-flex rounded-md border border-[#2a2a2c] px-3 py-1.5 text-[12px] font-medium text-[#c5d4cb] transition-colors hover:border-emerald-500/40 hover:text-emerald-300"
                     href={`/dashboard/reports?review=${review.reportId}`}
                   >
-                    View
+                    Open
                   </Link>
                 </td>
               </tr>

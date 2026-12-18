@@ -52,14 +52,14 @@ export function ChatWorkspace() {
   }
 
   return (
-    <div className="-mx-4 -my-6 flex h-[calc(100vh-4rem)] min-h-0 overflow-hidden sm:-mx-6 lg:-my-8">
+    <div className="-mx-4 -my-6 flex h-[calc(100vh-3.5rem)] min-h-0 overflow-hidden sm:-mx-6 sm:h-[calc(100vh-4rem)] lg:-mx-8 lg:-my-8">
       <div className="flex min-h-0 w-full flex-1 flex-col md:flex-row">
-        <div className="flex gap-2 border-b border-[#3c4a42]/30 px-4 py-2 md:hidden">
+        <div className="flex gap-2 border-b border-[#1f2924] px-4 py-2 md:hidden">
           <button
-            className={`rounded px-3 py-1.5 text-[12px] font-medium ${
+            className={`rounded-md px-3 py-1.5 text-[12px] font-medium transition-colors ${
               mobilePanel === "chat"
                 ? "bg-emerald-500/15 text-emerald-300"
-                : "text-[#bbcabf]"
+                : "text-[#9aaca1] hover:text-[#f2f0f3]"
             }`}
             onClick={() => setMobilePanel("chat")}
             type="button"
@@ -67,10 +67,10 @@ export function ChatWorkspace() {
             Chat
           </button>
           <button
-            className={`rounded px-3 py-1.5 text-[12px] font-medium ${
+            className={`rounded-md px-3 py-1.5 text-[12px] font-medium transition-colors ${
               mobilePanel === "code"
                 ? "bg-emerald-500/15 text-emerald-300"
-                : "text-[#bbcabf]"
+                : "text-[#9aaca1] hover:text-[#f2f0f3]"
             }`}
             onClick={() => setMobilePanel("code")}
             type="button"
@@ -80,30 +80,34 @@ export function ChatWorkspace() {
         </div>
 
         <section
-          className={`min-h-0 min-w-0 flex-1 flex-col border-[#3c4a42]/30 bg-[#09090b]/80 backdrop-blur-sm md:flex md:border-r ${
+          className={`min-h-0 min-w-0 flex-1 flex-col border-[#1f2924] bg-[#070708]/90 backdrop-blur-sm md:flex md:border-r ${
             mobilePanel === "chat" ? "flex" : "hidden md:flex"
           }`}
         >
-          <header className="flex items-center justify-between gap-4 border-b border-[#3c4a42]/30 bg-[#09090b] px-6 py-4">
+          <header className="flex items-center justify-between gap-4 border-b border-[#1f2924] bg-[#0c0c0e]/80 px-5 py-4 sm:px-6">
             <div>
-              <h1 className="text-2xl font-bold leading-8 tracking-[-0.01em] text-[#e5e1e4]">
-                Ask About This Contract
+              <h1 className="text-xl font-semibold tracking-[-0.02em] text-[#f2f0f3] sm:text-2xl">
+                Security agent
               </h1>
-              <p className="mt-1 text-sm text-[#bbcabf]">
-                AI security agent with code context and SWC-style citations.
+              <p className="mt-1 text-sm text-[#9aaca1]">
+                Ask about findings, fixes, and contract context
               </p>
             </div>
-            <div className="flex items-center gap-2">
-              <span className="size-2 animate-pulse rounded-full bg-emerald-500" />
-              <span className="text-[11px] font-semibold uppercase tracking-[0.15em] text-emerald-400">
-                {isThinking ? "Thinking" : "System Active"}
+            <div className="flex items-center gap-2 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-3 py-1.5">
+              <span
+                className={`size-2 rounded-full bg-emerald-400 ${
+                  isThinking ? "animate-pulse" : "animate-pulse-soft"
+                }`}
+              />
+              <span className="text-[10px] font-semibold uppercase tracking-[0.12em] text-emerald-400">
+                {isThinking ? "Thinking" : "Online"}
               </span>
             </div>
           </header>
 
           <ChatMessages messages={messages} messagesEndRef={messagesEndRef} />
           {isThinking ? (
-            <p className="border-t border-[#27272a] px-6 py-2 text-[12px] text-emerald-400">
+            <p className="border-t border-[#1f1f22] px-6 py-2.5 text-[12px] text-emerald-400">
               Retrieving security context and drafting a response…
             </p>
           ) : null}

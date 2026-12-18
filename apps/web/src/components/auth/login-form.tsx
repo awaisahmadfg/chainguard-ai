@@ -44,9 +44,9 @@ export function LoginForm() {
 
   return (
     <form className="flex w-full flex-col" noValidate onSubmit={handleSubmit(onSubmit)}>
-      <p className="mb-4 rounded-md border border-emerald-500/20 bg-emerald-500/5 px-3 py-2 text-[12px] leading-5 text-[#bbcabf]">
-        Demo tip: any email + password (8+ chars) works. Or use{" "}
-        <span className="text-emerald-400">Enter live demo</span> below.
+      <p className="mb-4 rounded-md border border-[#27272a] bg-[#121214] px-3 py-2 text-[12px] leading-5 text-[#9aaca1]">
+        Use any email and a password with 8+ characters to continue into the
+        workspace.
       </p>
 
       <div className="mb-4">
